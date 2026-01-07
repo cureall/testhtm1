@@ -1,0 +1,82 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-display: "Kanit", sans-serif;
+  --font-body: "Rubik", sans-serif;
+  
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+}
+
+:root {
+  /* Kinetic Energy Theme - Dark Mode Default */
+  --background: oklch(0.15 0.05 260); /* Deep Slate Blue */
+  --foreground: oklch(0.98 0 0);      /* White */
+  
+  --card: oklch(0.20 0.05 260);       /* Slightly Lighter Slate */
+  --card-foreground: oklch(0.98 0 0);
+  
+  --popover: oklch(0.20 0.05 260);
+  --popover-foreground: oklch(0.98 0 0);
+  
+  --primary: oklch(0.65 0.22 35);     /* Vibrant Orange (Ping Pong Ball) */
+  --primary-foreground: oklch(0.15 0.05 260);
+  
+  --secondary: oklch(0.30 0.05 260);  /* Darker accent */
+  --secondary-foreground: oklch(0.98 0 0);
+  
+  --muted: oklch(0.35 0.05 260);
+  --muted-foreground: oklch(0.70 0.05 260);
+  
+  --accent: oklch(0.65 0.22 35);
+  --accent-foreground: oklch(0.15 0.05 260);
+  
+  --destructive: oklch(0.6 0.2 20);
+  --destructive-foreground: oklch(0.98 0 0);
+  
+  --border: oklch(0.30 0.05 260);
+  --input: oklch(0.30 0.05 260);
+  --ring: oklch(0.65 0.22 35);
+  
+  --radius: 0.5rem;
+}
+
+/* Force dark mode */
+body {
+  @apply bg-background text-foreground font-body antialiased;
+  background-image: url('@/assets/bg.jpg');
+  background-size: cover;
+  background-attachment: fixed;
+  background-blend-mode: overlay;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  @apply font-display italic tracking-wide;
+}
+
+.checklist-card {
+  @apply transition-all duration-300 border-l-4 border-l-transparent hover:border-l-primary;
+}
+
+.checklist-card.active {
+  @apply border-l-primary ring-1 ring-primary/20 bg-secondary/50;
+}
